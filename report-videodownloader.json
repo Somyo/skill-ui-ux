@@ -1,0 +1,1227 @@
+{
+  "schema_version": "1.0",
+  "url": "http://videodownloader.site",
+  "final_url": "https://videodownloader.site/zh",
+  "scanned_at": "2026-07-28T03:19:21.396Z",
+  "mode": "deep",
+  "status": "incomplete",
+  "status_reason": "The required 390x844 mobile viewport was measured, but the browser reported DPR 1 and did not expose the required DPR 3 control.",
+  "viewports": [
+    {
+      "name": "mobile",
+      "w": 390,
+      "h": 844,
+      "dpr": 1,
+      "required_dpr": 3
+    },
+    {
+      "name": "mobile_landscape",
+      "w": 844,
+      "h": 390,
+      "dpr": 1
+    },
+    {
+      "name": "desktop",
+      "w": 1440,
+      "h": 900,
+      "dpr": 1
+    }
+  ],
+  "settle": {
+    "used": "load + 1500ms",
+    "required": "load + network idle 500ms + 1000ms",
+    "exact_protocol_available": false
+  },
+  "runs": {
+    "mobile": 2,
+    "mobile_landscape": 1,
+    "desktop": 1,
+    "performance": 0
+  },
+  "sampling": {
+    "visible_style_elements": 364,
+    "interactive_targets": 23,
+    "forms": 1,
+    "images": 2,
+    "truncated": false
+  },
+  "page_model": {
+    "audience": "Visitors who know a movie, series, or anime title and want to search for downloadable video options.",
+    "promise": "Free video downloading with HD MP4 and subtitle options.",
+    "primary_task": "Enter a title, search, then choose a result, quality, and download option.",
+    "primary_entry_selector": "main.relative.overflow-hidden > div.relative.mx-auto:nth-of-type(2) > section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full",
+    "confidence": "high",
+    "evidence": [
+      "E-001",
+      "E-002",
+      "E-004"
+    ]
+  },
+  "score": {
+    "total": 72,
+    "max": 100,
+    "raw_score": 61,
+    "raw_max": 85,
+    "rescaled": true,
+    "rescale_reasons": [
+      "Gradient-backed text contrast was unavailable.",
+      "Alignment dispersion and full image aspect-ratio checks were unavailable.",
+      "The empty ad slot could not be assessed for creative labelling.",
+      "CLS was unavailable."
+    ],
+    "pillars": [
+      {
+        "id": 1,
+        "name": "first_screen",
+        "score": 20,
+        "max": 20,
+        "original_max": 20,
+        "deductions": []
+      },
+      {
+        "id": 2,
+        "name": "primary_task",
+        "score": 18,
+        "max": 20,
+        "original_max": 20,
+        "deductions": [
+          "F-001"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "readability",
+        "score": 10,
+        "max": 12,
+        "original_max": 18,
+        "deductions": [
+          "F-002"
+        ],
+        "unavailable_max": 6
+      },
+      {
+        "id": 4,
+        "name": "mobile_usability",
+        "score": 10,
+        "max": 18,
+        "original_max": 18,
+        "deductions": [
+          "F-003",
+          "F-004",
+          "F-005"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "consistency",
+        "score": 1,
+        "max": 8,
+        "original_max": 12,
+        "deductions": [
+          "F-006",
+          "F-007",
+          "F-008"
+        ],
+        "unavailable_max": 4
+      },
+      {
+        "id": 6,
+        "name": "interference_trust",
+        "score": 2,
+        "max": 7,
+        "original_max": 12,
+        "deductions": [
+          "F-009",
+          "F-010"
+        ],
+        "unavailable_max": 5
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "搜索按钮高度低于主任务触控建议",
+      "pillar": 2,
+      "check": "2.2",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 2,
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > button.absolute.z-10",
+      "selector_stability": "stable",
+      "box": {
+        "x": 256,
+        "y": 387,
+        "w": 100,
+        "h": 34
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "width_px": 100,
+        "height_px": 34,
+        "center_hit_test": "button"
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 44,
+        "unit": "CSS px",
+        "source": "Apple HIG primary-task touch target warning"
+      },
+      "mechanism": "A shorter primary button reduces thumb-tap tolerance.",
+      "fix": {
+        "summary": "Set a 44px minimum height while preserving the current width and separation.",
+        "diff": ".search-button { min-height: 44px; }"
+      },
+      "acceptance": "At 390x844, the button is at least 44px high and its centre hit test returns the button or a descendant.",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-006"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-01.png"
+    },
+    {
+      "id": "F-002",
+      "title": "主要说明文字为 14px",
+      "pillar": 3,
+      "check": "3.2",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 2,
+      "selector": "main.relative.overflow-hidden > div.relative.mx-auto:nth-of-type(2) > section.mb-8.pt-6:nth-of-type(1) > p.mx-auto.mt-3",
+      "selector_stability": "stable",
+      "box": {
+        "x": 16,
+        "y": 175,
+        "w": 350,
+        "h": 56
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "font_px": 14,
+        "dominant_body_font_px": 14
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 16,
+        "unit": "CSS px",
+        "source": "ui-ux-page-audit measurement protocol body text warning"
+      },
+      "mechanism": "The key promise requires more visual effort to read on a small screen.",
+      "fix": {
+        "summary": "Increase the hero description and dominant mobile body text to 16px.",
+        "diff": ".hero-description { font-size: 16px; }"
+      },
+      "acceptance": "The hero description and dominant mobile body font both compute to at least 16px.",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-007"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-01.png"
+    },
+    {
+      "id": "F-003",
+      "title": "搜索输入为 14px，会触发 iOS 聚焦放大",
+      "pillar": 4,
+      "check": "4.6",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 2,
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > input.input-shell.w-full:nth-of-type(1)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 16,
+        "y": 377,
+        "w": 350,
+        "h": 54
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "font_px": 14
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 16,
+        "unit": "CSS px",
+        "source": "iOS Safari input zoom threshold"
+      },
+      "mechanism": "iOS Safari may zoom the page on focus, disrupting spatial continuity in the search flow.",
+      "fix": {
+        "summary": "Set the mobile search input text to 16px.",
+        "diff": ".input-shell { font-size: 16px; }"
+      },
+      "acceptance": "At 390x844, the input computes to at least 16px and focusing does not zoom the layout.",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-008"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-focus.png"
+    },
+    {
+      "id": "F-004",
+      "title": "两个页脚链接低于 24px 触控下限",
+      "pillar": 4,
+      "check": "4.2",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P2",
+      "deduction": 4,
+      "selector": "div:nth-of-type(3) > div.mt-6 > p.text-sm.leading-7:nth-of-type(2) > a.underline.underline-offset-4",
+      "selector_stability": "stable",
+      "box": {
+        "x": 61,
+        "y": 3144,
+        "w": 226,
+        "h": 19
+      },
+      "viewport": "mobile",
+      "instances": 2,
+      "scope": "page",
+      "measured": {
+        "representative_height_px": 19,
+        "second_height_px": 20,
+        "nearest_offset_px": 17
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 24,
+        "unit": "CSS px",
+        "source": "WCAG 2.2 SC 2.5.8 target size or spacing exception"
+      },
+      "mechanism": "Small, nearby footer contact targets are easier to miss or confuse.",
+      "fix": {
+        "summary": "Give footer links a 24px minimum height or at least 24px separation.",
+        "diff": "footer a { display: inline-flex; align-items: center; min-height: 24px; }"
+      },
+      "acceptance": "Each affected link is at least 24x24px, or its distance to the nearest target is at least 24px.",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-009"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-full.png"
+    },
+    {
+      "id": "F-005",
+      "title": "横屏平台按钮组被裁切 247px",
+      "pillar": 4,
+      "check": "4.8",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 2,
+      "selector": "div.section-shell.relative:nth-of-type(2) > div.relative.z-10:nth-of-type(3) > div.flex.flex-shrink-0:nth-of-type(2) > div.flex.flex-wrap",
+      "selector_stability": "stable",
+      "box": {
+        "x": 330,
+        "y": 1000,
+        "w": 761,
+        "h": 48
+      },
+      "viewport": "mobile_landscape",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "right_px": 1091,
+        "viewport_right_px": 844,
+        "clipped_px": 247,
+        "document_scroll_width_px": 836
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 844,
+        "unit": "CSS px",
+        "source": "ui-ux-page-audit orientation check"
+      },
+      "mechanism": "Landscape users cannot see the right-side platform links and cannot recover them by horizontal scrolling.",
+      "fix": {
+        "summary": "Allow the platform group to shrink and wrap within the card.",
+        "diff": ".platform-actions { min-width: 0; flex-wrap: wrap; }"
+      },
+      "acceptance": "At 844x390, the row and every child link have a right edge at or before 844px and are not clipped.",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-010"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-landscape-full.png"
+    },
+    {
+      "id": "F-006",
+      "title": "间距值超过统一尺度阈值",
+      "pillar": 5,
+      "check": "5.1",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P2",
+      "deduction": 3,
+      "selector": "body",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 3322
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "distinct_spacing_values": 15,
+        "common_values_px": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          16,
+          20,
+          24,
+          32,
+          40
+        ]
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 8,
+        "source": "ui-ux-page-audit check 5.1"
+      },
+      "mechanism": "A broad spacing vocabulary makes module rhythm and future maintenance less consistent.",
+      "fix": {
+        "summary": "Map margin and padding to a confirmed spacing-token scale.",
+        "diff": "margin/padding: var(--space-*);"
+      },
+      "acceptance": "The same sample resolves to no more than eight spacing values or all values match supplied tokens.",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "low",
+      "evidence": [
+        "E-011"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-full.png"
+    },
+    {
+      "id": "F-007",
+      "title": "圆角与阴影种类超过阈值",
+      "pillar": 5,
+      "check": "5.3",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P2",
+      "deduction": 2,
+      "selector": "body",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 3322
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "distinct_radii": 9,
+        "distinct_shadows": 5
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 4,
+        "source": "ui-ux-page-audit check 5.3"
+      },
+      "mechanism": "Similar cards and controls do not share a compact curvature and elevation vocabulary.",
+      "fix": {
+        "summary": "Consolidate radius and shadow values into four or fewer named tokens each.",
+        "diff": "border-radius: var(--radius-*); box-shadow: var(--shadow-*);"
+      },
+      "acceptance": "The same sample has no more than four radii and four shadows, or all values match supplied tokens.",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "low",
+      "evidence": [
+        "E-012"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-full.png"
+    },
+    {
+      "id": "F-008",
+      "title": "字号层级超过统一尺度阈值",
+      "pillar": 5,
+      "check": "5.4",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P2",
+      "deduction": 2,
+      "selector": "body",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 3322
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "distinct_font_sizes": 15,
+        "min_font_px": 7.2,
+        "max_font_px": 24
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 8,
+        "source": "ui-ux-page-audit check 5.4"
+      },
+      "mechanism": "A broad type vocabulary makes the hierarchy harder to maintain consistently.",
+      "fix": {
+        "summary": "Map text to a compact named type scale.",
+        "diff": "font-size: var(--text-*);"
+      },
+      "acceptance": "The same sample uses no more than eight font sizes, or every size matches supplied type tokens.",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "low",
+      "evidence": [
+        "E-013"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-full.png"
+    },
+    {
+      "id": "F-009",
+      "title": "预留广告槽与主搜索输入仅隔 24px",
+      "pillar": 6,
+      "check": "6.1",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 3,
+      "selector": "#div-gpt-ad-1780907209914-0",
+      "selector_stability": "stable",
+      "box": {
+        "x": 41,
+        "y": 263,
+        "w": 300,
+        "h": 90
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "nearest_interactive_px": 24,
+        "nearest_interactive_selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > input.input-shell.w-full:nth-of-type(1)",
+        "slot_children": 0,
+        "slot_iframes": 0,
+        "slot_text": ""
+      },
+      "threshold": {
+        "operator": ">",
+        "value": 24,
+        "unit": "CSS px",
+        "source": "ui-ux-page-audit ad proximity rule"
+      },
+      "mechanism": "When a creative fills, close proximity to the main search action can increase accidental-click policy and click-quality exposure.",
+      "fix": {
+        "summary": "Keep the inventory and increase the clear gap to at least 32px.",
+        "diff": "#div-gpt-ad-1780907209914-0 { margin-bottom: 32px; }"
+      },
+      "acceptance": "In filled and empty states, the shortest distance to the search input or button is greater than 24px.",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-014"
+      ],
+      "tradeoff": "Adding 8px keeps ad inventory but moves the search entry lower and may alter first-screen ad viewability; choose the final gap with the slot's importance in mind.",
+      "screenshot": "mobile-01.png"
+    },
+    {
+      "id": "F-010",
+      "title": "下载页面没有可达的政策、条款或主体链接",
+      "pillar": 6,
+      "check": "6.7",
+      "layer": "L2",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 2,
+      "selector": "footer",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 2557,
+        "w": 382,
+        "h": 765
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "policy_terms_identity_link_count": 0,
+        "total_link_count": 9,
+        "has_disclaimer_text": true,
+        "has_contact_email": true
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 1,
+        "source": "ui-ux-page-audit check 6.7"
+      },
+      "mechanism": "Before downloading, visitors cannot verify an operator identity or reach the applicable rules from the page.",
+      "fix": {
+        "summary": "Add valid privacy, terms, and operator/about links after business and legal confirmation.",
+        "diff": "<a href=\"/privacy\">隐私政策</a> <a href=\"/terms\">使用条款</a> <a href=\"/about\">关于/运营主体</a>"
+      },
+      "acceptance": "The footer exposes at least one valid policy, terms, or operator-identity link with truthful content.",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-015"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-full.png"
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "G-001",
+      "title": "搜索输入没有程序化标签",
+      "check": "forms.label",
+      "layer": "L1",
+      "track": "guardrail",
+      "severity": "G1",
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > input.input-shell.w-full:nth-of-type(1)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 16,
+        "y": 377,
+        "w": 350,
+        "h": 54
+      },
+      "viewport": "mobile",
+      "instances": 1,
+      "measured": {
+        "labelled": false,
+        "placeholder_only_label": true
+      },
+      "threshold": {
+        "operator": "=",
+        "value": true,
+        "source": "Associated label, aria-label, or aria-labelledby required"
+      },
+      "fix": "Add a persistent label, visually hidden if necessary, and bind it with for/id.",
+      "acceptance": "The collector returns labelled=true and assistive technology reads a stable name.",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-016"
+      ],
+      "screenshot": "mobile-focus.png"
+    },
+    {
+      "id": "G-002",
+      "title": "RedNote 徽标文字对比度不足",
+      "check": "contrast.text",
+      "layer": "L1",
+      "track": "guardrail",
+      "severity": "G2",
+      "selector": "div.flex.flex-wrap > div.relative:nth-of-type(4) > a.inline-flex.items-center > span.inline-flex.h-5:nth-of-type(1)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 186,
+        "y": 1102,
+        "w": 20,
+        "h": 20
+      },
+      "viewport": "mobile",
+      "instances": 3,
+      "measured": {
+        "lowest_ratio": 2.79,
+        "font_px": 8
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 4.5,
+        "source": "WCAG 2.x SC 1.4.3"
+      },
+      "fix": "Raise foreground/background contrast, or mark the badge decorative when adjacent text already provides the platform name.",
+      "acceptance": "Meaningful text reaches at least 4.5:1.",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "low",
+      "evidence": [
+        "E-017"
+      ],
+      "screenshot": "mobile-full.png"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-001",
+      "question": "What are the intended markets and language strategy?",
+      "why_blocked": "The document language and primary visible content are Chinese, while the title, meta description, and one major heading are English.",
+      "unlocks": [
+        "Language consistency judgement"
+      ],
+      "needed_input": "Target country/language combinations"
+    },
+    {
+      "id": "Q-002",
+      "question": "Is there an approved spacing, radius, shadow, and type token set?",
+      "why_blocked": "Without tokens, consistency can only be measured as value dispersion.",
+      "unlocks": [
+        "Token-drift replacements for F-006, F-007, and F-008"
+      ],
+      "needed_input": "The approved design token list"
+    },
+    {
+      "id": "Q-003",
+      "question": "What is the normal fill state and business importance of the first-screen GPT slot?",
+      "why_blocked": "The slot was empty during both runs, and moving it can affect viewability and revenue.",
+      "unlocks": [
+        "Final spacing or relocation recommendation for F-009"
+      ],
+      "needed_input": "A qualitative importance level and whether the slot normally fills"
+    },
+    {
+      "id": "Q-004",
+      "question": "Which device and connection profile dominates?",
+      "why_blocked": "Performance, image byte cost, and landscape priority depend on real device and network conditions.",
+      "unlocks": [
+        "Performance weighting",
+        "Image delivery priority",
+        "Landscape priority"
+      ],
+      "needed_input": "Primary device class and connection profile"
+    }
+  ],
+  "unavailable": [
+    {
+      "check": "required_mobile_dpr",
+      "selector": "html",
+      "reason": "The viewport was 390x844, but devicePixelRatio was 1 and the browser capability did not expose DPR control."
+    },
+    {
+      "check": "settle.network_idle",
+      "selector": "html",
+      "reason": "The browser did not support a networkidle wait; load + 1500ms was used."
+    },
+    {
+      "check": "performance.lcp_inp_cls",
+      "selector": "html",
+      "reason": "The collector returns browser-layer metrics as null and the current browser exposed no field-data or throttled performance collection."
+    },
+    {
+      "check": "network.throttled_states",
+      "selector": "html",
+      "reason": "No network-throttling capability was available."
+    },
+    {
+      "check": "contrast.gradient_text",
+      "selector": "main",
+      "reason": "Thirty sampled text nodes were over gradients; the protocol forbids a single contrast ratio in this case."
+    },
+    {
+      "check": "ads.labelling",
+      "selector": "#div-gpt-ad-1780907209914-0",
+      "reason": "The observed slot was empty: zero children, zero iframes, and no text."
+    },
+    {
+      "check": "layout.cls_attribution",
+      "selector": "#div-gpt-ad-1780907209914-0",
+      "reason": "The slot had a reserved 300x90 box, but CLS was unavailable."
+    },
+    {
+      "check": "focus.contrast",
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > button.absolute.z-10",
+      "reason": "A focus outline was observed, but the underlying background is a gradient."
+    },
+    {
+      "check": "consistency.alignment",
+      "selector": "body",
+      "reason": "The supplied collector did not output sibling-edge dispersion."
+    },
+    {
+      "check": "images.aspect_ratio",
+      "selector": "img",
+      "reason": "The supplied collector returned intrinsic and rendered widths but not intrinsic height, so full distortion measurement was unavailable."
+    },
+    {
+      "check": "task.error_offline_download_states",
+      "selector": "main",
+      "reason": "Search and download were not submitted because the skill prohibits interactions with uncertain side effects."
+    }
+  ],
+  "positives": [
+    {
+      "title": "The H1, promise, and 350x54 search entry all appear within the 844px mobile first screen.",
+      "evidence": [
+        "E-001",
+        "E-002",
+        "E-004"
+      ]
+    },
+    {
+      "title": "Portrait mobile has no horizontal overflow.",
+      "evidence": [
+        "E-003"
+      ]
+    },
+    {
+      "title": "The search button passes the centre hit test and both input and button show focus feedback.",
+      "evidence": [
+        "E-005",
+        "E-006"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-001",
+      "check": "page.declaration",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "main.relative.overflow-hidden > div.relative.mx-auto:nth-of-type(2) > section.mb-8.pt-6:nth-of-type(1) > h1.text-balance.text-2xl",
+      "box": null,
+      "measured": {
+        "title": "Free Online Video Downloader & HD MP4 Downloads | OmniSave",
+        "h1": "免费视频下载器",
+        "meta_description": "OmniSave is a free online video downloader. Search movies, TV shows, and anime by title, then download MP4 videos in 480P, 720P, or 1080P with subtitle options."
+      },
+      "threshold": null,
+      "screenshot": "mobile-01.png",
+      "basis": "declared",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-002",
+      "check": "task.entry_visible",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "main.relative.overflow-hidden > div.relative.mx-auto:nth-of-type(2) > section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full",
+      "box": {
+        "x": 16,
+        "y": 377,
+        "w": 350,
+        "h": 54
+      },
+      "measured": {
+        "entry_bottom_px": 431,
+        "viewport_height_px": 844,
+        "visual_weight": 13.69
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 844,
+        "source": "mobile first screen"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-003",
+      "check": "layout.horizontal_overflow",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "html",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 3321
+      },
+      "measured": {
+        "scroll_width_px": 382,
+        "client_width_px": 382,
+        "horizontal_overflow": false
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 383,
+        "source": "clientWidth + 1px"
+      },
+      "screenshot": "mobile-full.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-004",
+      "check": "heading.h1",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "main.relative.overflow-hidden > div.relative.mx-auto:nth-of-type(2) > section.mb-8.pt-6:nth-of-type(1) > h1.text-balance.text-2xl",
+      "box": null,
+      "measured": {
+        "h1_count": 1,
+        "font_px": 24,
+        "in_first_screen": true
+      },
+      "threshold": {
+        "operator": "=",
+        "value": 1,
+        "source": "ui-ux-page-audit check 1.3"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-005",
+      "check": "task.focus_feedback",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > input.input-shell.w-full:nth-of-type(1)",
+      "box": {
+        "x": 16,
+        "y": 377,
+        "w": 350,
+        "h": 54
+      },
+      "measured": {
+        "input_focus_box_shadow": "rgba(0, 212, 255, 0.1) 0px 0px 0px 4px",
+        "button_focus_outline": "rgb(0, 95, 204) auto 1px"
+      },
+      "threshold": {
+        "operator": "visual_change",
+        "value": true,
+        "source": "ui-ux-page-audit activation feedback"
+      },
+      "screenshot": "mobile-focus.png",
+      "basis": "rendered",
+      "timestamp": "2026-07-28T03:21:11Z"
+    },
+    {
+      "id": "E-006",
+      "check": "target.primary_size",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > button.absolute.z-10",
+      "box": {
+        "x": 256,
+        "y": 387,
+        "w": 100,
+        "h": 34
+      },
+      "measured": {
+        "width_px": 100,
+        "height_px": 34,
+        "center_hit_test": "button"
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 44,
+        "source": "primary-task touch target warning"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-007",
+      "check": "type.body_size",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "main.relative.overflow-hidden > div.relative.mx-auto:nth-of-type(2) > section.mb-8.pt-6:nth-of-type(1) > p.mx-auto.mt-3",
+      "box": {
+        "x": 16,
+        "y": 175,
+        "w": 350,
+        "h": 56
+      },
+      "measured": {
+        "font_px": 14,
+        "dominant_body_font_px": 14,
+        "line_height_ratio": 2
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 16,
+        "source": "mobile body text warning"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-008",
+      "check": "form.input_font_size",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > input.input-shell.w-full:nth-of-type(1)",
+      "box": {
+        "x": 16,
+        "y": 377,
+        "w": 350,
+        "h": 54
+      },
+      "measured": {
+        "font_px": 14
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 16,
+        "source": "iOS Safari input zoom threshold"
+      },
+      "screenshot": "mobile-focus.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-009",
+      "check": "target.minimum_size",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "div:nth-of-type(3) > div.mt-6 > p.text-sm.leading-7:nth-of-type(2) > a.underline.underline-offset-4",
+      "box": {
+        "x": 61,
+        "y": 3144,
+        "w": 226,
+        "h": 19
+      },
+      "measured": {
+        "height_px": 19,
+        "nearest_offset_px": 17,
+        "instances": 2
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 24,
+        "source": "WCAG 2.2 SC 2.5.8"
+      },
+      "screenshot": "mobile-full.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-010",
+      "check": "layout.orientation",
+      "status": "observed",
+      "viewport": "mobile_landscape",
+      "selector": "div.section-shell.relative:nth-of-type(2) > div.relative.z-10:nth-of-type(3) > div.flex.flex-shrink-0:nth-of-type(2) > div.flex.flex-wrap",
+      "box": {
+        "x": 330,
+        "y": 1000,
+        "w": 761,
+        "h": 48
+      },
+      "measured": {
+        "right_px": 1091,
+        "viewport_right_px": 844,
+        "clipped_px": 247
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 844,
+        "source": "844x390 orientation viewport"
+      },
+      "screenshot": "mobile-landscape-full.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:22:22Z"
+    },
+    {
+      "id": "E-011",
+      "check": "consistency.spacing",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "body",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 3322
+      },
+      "measured": {
+        "distinct_spacing_values": 15
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 8,
+        "source": "ui-ux-page-audit check 5.1"
+      },
+      "screenshot": "mobile-full.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-012",
+      "check": "consistency.radius_shadow",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "body",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 3322
+      },
+      "measured": {
+        "distinct_radii": 9,
+        "distinct_shadows": 5
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 4,
+        "source": "ui-ux-page-audit check 5.3"
+      },
+      "screenshot": "mobile-full.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-013",
+      "check": "consistency.type_scale",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "body",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 3322
+      },
+      "measured": {
+        "distinct_font_sizes": 15,
+        "min_font_px": 7.2,
+        "max_font_px": 24
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 8,
+        "source": "ui-ux-page-audit check 5.4"
+      },
+      "screenshot": "mobile-full.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-014",
+      "check": "ads.proximity",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "#div-gpt-ad-1780907209914-0",
+      "box": {
+        "x": 41,
+        "y": 263,
+        "w": 300,
+        "h": 90
+      },
+      "measured": {
+        "nearest_interactive_px": 24,
+        "slot_empty": true
+      },
+      "threshold": {
+        "operator": ">",
+        "value": 24,
+        "source": "ui-ux-page-audit ad proximity rule"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-015",
+      "check": "trust.links",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "footer",
+      "box": {
+        "x": 0,
+        "y": 2557,
+        "w": 382,
+        "h": 765
+      },
+      "measured": {
+        "policy_terms_identity_link_count": 0,
+        "total_link_count": 9,
+        "has_disclaimer_text": true,
+        "has_contact_email": true
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 1,
+        "source": "ui-ux-page-audit check 6.7"
+      },
+      "screenshot": "mobile-full.png",
+      "basis": "rendered",
+      "timestamp": "2026-07-28T03:18:48Z"
+    },
+    {
+      "id": "E-016",
+      "check": "forms.label",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "section.relative.z-40:nth-of-type(2) > form.mx-auto.w-full > div.relative > input.input-shell.w-full:nth-of-type(1)",
+      "box": {
+        "x": 16,
+        "y": 377,
+        "w": 350,
+        "h": 54
+      },
+      "measured": {
+        "labelled": false,
+        "placeholder_only_label": true
+      },
+      "threshold": {
+        "operator": "=",
+        "value": true,
+        "source": "Form control programmatic label"
+      },
+      "screenshot": "mobile-focus.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    },
+    {
+      "id": "E-017",
+      "check": "contrast.text",
+      "status": "observed",
+      "viewport": "mobile",
+      "selector": "div.flex.flex-wrap > div.relative:nth-of-type(4) > a.inline-flex.items-center > span.inline-flex.h-5:nth-of-type(1)",
+      "box": {
+        "x": 186,
+        "y": 1102,
+        "w": 20,
+        "h": 20
+      },
+      "measured": {
+        "ratio": 2.79,
+        "font_px": 8
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 4.5,
+        "source": "WCAG 2.x SC 1.4.3"
+      },
+      "screenshot": "mobile-full.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:19:21.396Z"
+    }
+  ]
+}

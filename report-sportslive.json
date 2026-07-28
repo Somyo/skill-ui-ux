@@ -1,0 +1,998 @@
+{
+  "schema_version": "1.0",
+  "url": "https://www.sportslive.wine/",
+  "final_url": "https://www.sportslive.wine/",
+  "scanned_at": "2026-07-28T03:22:17.449Z",
+  "mode": "deep",
+  "status": "incomplete",
+  "status_reason": "关键问题已有可复现证据，但字段性能数据不可用，DPR 3 环境未能直接重读全部计算样式，且 skill 对多项 N/A 的 rescaling 没有唯一算法；总分仅按实测缺陷扣分，属于暂定分。",
+  "viewports": [
+    {
+      "name": "mobile_lab",
+      "w": 390,
+      "h": 844,
+      "dpr": 3,
+      "role": "primary"
+    },
+    {
+      "name": "mobile_live_dom",
+      "w": 390,
+      "h": 844,
+      "dpr": 1,
+      "role": "computed-style and hit-test evidence"
+    },
+    {
+      "name": "mobile_landscape",
+      "w": 844,
+      "h": 390,
+      "dpr": 1,
+      "role": "orientation check"
+    },
+    {
+      "name": "desktop_lab",
+      "w": 1440,
+      "h": 900,
+      "dpr": 2,
+      "role": "secondary"
+    }
+  ],
+  "page_model": {
+    "audience": "希望查看体育直播入口、比分、赛程和集锦的体育用户",
+    "promise": "免费 HD 体育直播、实时比分、赛程和集锦",
+    "primary_task": "从移动端首屏选择一场比赛进入详情或观看",
+    "primary_entry_selector": "a[href=\"/live/detail?id=9087764218530746576&sportType=football\"]",
+    "confidence": "medium",
+    "evidence": [
+      "E-001",
+      "E-010"
+    ]
+  },
+  "score": {
+    "total": 76,
+    "max": 100,
+    "provisional": true,
+    "rescaled": false,
+    "scoring_note": "从各 pillar 满分开始，只扣除已观察且已去重的缺陷。未能测量及 N/A 项既不算通过也不算缺陷。由于参考文档未定义多项 N/A 且检查权重总和超过 pillar max 时的唯一重标算法，没有二次放大扣分。",
+    "pillars": [
+      {
+        "id": 1,
+        "name": "first_screen",
+        "score": 17,
+        "max": 20,
+        "deductions": [
+          "F-005"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "primary_task",
+        "score": 14,
+        "max": 20,
+        "deductions": [
+          "F-001"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "readability",
+        "score": 14,
+        "max": 18,
+        "deductions": [
+          "F-002"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "mobile",
+        "score": 12,
+        "max": 18,
+        "deductions": [
+          "F-003",
+          "F-004"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "consistency",
+        "score": 7,
+        "max": 12,
+        "deductions": [
+          "F-006",
+          "F-007"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "interference",
+        "score": 12,
+        "max": 12,
+        "deductions": [],
+        "note": "全屏联盟链接已按根因归入 F-001，未在本 pillar 重复扣分；标准广告位检查 N/A。"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "透明联盟链接覆盖整个视口并截获主任务点击",
+      "pillar": 2,
+      "check": "2.1",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P0",
+      "deduction": 6,
+      "selector": "#dontfoid",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "viewport": "mobile_lab",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "overlay_width": 390,
+        "overlay_height": 844,
+        "viewport_coverage": 1,
+        "z_index": 2147483647,
+        "pointer_events": "auto",
+        "hit_test_point": {
+          "x": 195,
+          "y": 483
+        },
+        "hit_test_returned": "#dontfoid",
+        "external_target_host": "invol.co"
+      },
+      "threshold": {
+        "operator": "hit_test_returns_primary_control_or_descendant",
+        "value": true,
+        "source": "ui-ux-page-audit check 2.1"
+      },
+      "mechanism": "用户点击比赛卡片时，命中的是透明外链层而不是比赛入口，主任务在首次指针操作上被阻断并产生误导性外跳风险。",
+      "fix": {
+        "summary": "移除覆盖全屏的可点击外链；如需保留联盟位，改成可见、标注清楚且只在自身边界内可点击的模块。",
+        "diff": "- #dontfoid { position: fixed; inset: 0; pointer-events: auto; }\n+ .affiliate-promo { position: static; pointer-events: auto; }\n+ .affiliate-promo::before { content: \"Sponsored\"; }"
+      },
+      "acceptance": "在 390×844 下，对比赛卡片中心 (195,483) 执行 elementFromPoint，返回比赛链接或其后代；页面不存在覆盖整个视口的透明外链。",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-002",
+        "E-012"
+      ],
+      "tradeoff": "移除全屏拦截可能降低首次点击的联盟导流；将其改为可见且明确标注的推广位，可以保留变现入口，同时恢复内容可操作性并减少误触风险。",
+      "screenshot": "mobile-dpr3-lighthouse.png"
+    },
+    {
+      "id": "F-002",
+      "title": "移动端正文主字号低于 14px 下限",
+      "pillar": 3,
+      "check": "3.2",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 4,
+      "selector": "section.live-matches-list-box.w-full > section.matches-list-item.mb-3:nth-of-type(1) > section.matches-list-item.w-full > h2.match-time.text-xs:nth-of-type(2)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 13,
+        "y": 397,
+        "w": 364,
+        "h": 15
+      },
+      "viewport": "mobile_live_dom",
+      "instances": 126,
+      "scope": "page",
+      "measured": {
+        "dominant_body_font_px": 13,
+        "dominant_instances": 126,
+        "measured_text_records": 173,
+        "smallest_meaningful_text_px": 10.8333
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 14,
+        "source": "ui-ux-page-audit type threshold"
+      },
+      "mechanism": "赛程、时间、轮次和操作提示在手机上需要更费力辨认，降低快速扫读比分列表的效率。",
+      "fix": {
+        "summary": "把比赛列表的基础小号正文统一提升到至少 14px，并避免有意义文本低于 12px。",
+        "diff": "+ :root { --text-body-sm: 14px; }\n+ .match-time, .start-time, .match-round, .detail-text { font-size: var(--text-body-sm); }\n+ .vote-number-box, .process-box .top-desc { font-size: 12px; }"
+      },
+      "acceptance": "390px 宽下，正文主字号不低于 14px，所有传达比分、投票或状态的信息不低于 12px。",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-003"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-01.png"
+    },
+    {
+      "id": "F-003",
+      "title": "轮播分页按钮只有 9×9px",
+      "pillar": 4,
+      "check": "4.2",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 4,
+      "selector": "div.home-carousel-container.relative > div.absolute.bottom-0:nth-of-type(4) > div.flex.justify-center > button.relative.rounded-full:nth-of-type(2)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 312,
+        "y": 287,
+        "w": 9,
+        "h": 9
+      },
+      "viewport": "mobile_lab",
+      "instances": 5,
+      "scope": "page",
+      "measured": {
+        "width_px": 9,
+        "height_px": 9,
+        "nearest_target_offset_px": 9
+      },
+      "threshold": {
+        "operator": "width_and_height_gte_or_spacing_exception",
+        "value": 24,
+        "source": "WCAG 2.2 SC 2.5.8"
+      },
+      "mechanism": "可点击面积和间距同时不足，用户难以准确切换目标轮播项。",
+      "fix": {
+        "summary": "保留 8–10px 视觉圆点，但把按钮的透明点击盒扩到至少 24×24px，并为每项提供名称。",
+        "diff": "- .carousel-dot { width: 9px; height: 9px; }\n+ .carousel-dot { min-width: 24px; min-height: 24px; padding: 7px; }\n+ <button aria-label=\"Go to slide 2\">…</button>"
+      },
+      "acceptance": "每个轮播按钮的交互盒至少 24×24 CSS px，且具备唯一可访问名称。",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-004",
+        "E-011"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-dpr3-lighthouse.png"
+    },
+    {
+      "id": "F-004",
+      "title": "844×390 横屏时语言入口被右侧裁切",
+      "pillar": 4,
+      "check": "4.8",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P1",
+      "deduction": 2,
+      "selector": "main > div.layout-default.w-full > header.header.flex:nth-of-type(1) > div.relative.cursor-pointer:nth-of-type(3)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 810,
+        "y": 22,
+        "w": 105,
+        "h": 20
+      },
+      "viewport": "mobile_landscape",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "right_edge_px": 915,
+        "viewport_width_px": 844,
+        "overflow_px": 71
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 844,
+        "source": "ui-ux-page-audit orientation check 4.8"
+      },
+      "mechanism": "横屏断点切到桌面导航后，语言入口的一部分落在视口外，导致控件难以识别和操作。",
+      "fix": {
+        "summary": "延后桌面导航断点，或在 844px 宽度下收起次要导航与语言选择。",
+        "diff": "@media (max-width: 900px) {\n+  .desktop-nav { display: none; }\n+  .mobile-nav { display: flex; }\n}"
+      },
+      "acceptance": "844×390 下所有头部控件 right ≤ 844px，页面无被裁切的导航或语言入口。",
+      "effort": "S",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-005"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-landscape-01.png"
+    },
+    {
+      "id": "F-005",
+      "title": "移动端首屏出现 7 个字号层级",
+      "pillar": 1,
+      "check": "1.4",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P2",
+      "deduction": 3,
+      "selector": "main",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "viewport": "mobile_live_dom",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "distinct_font_sizes_first_screen": 7
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 6,
+        "source": "ui-ux-page-audit check 1.4"
+      },
+      "mechanism": "首屏内过多字号竞争，使用户更难迅速区分栏目标题、比赛信息和辅助信息的优先级。",
+      "fix": {
+        "summary": "把首屏字号收敛为 display、section title、body、metadata 四到六档。",
+        "diff": "+ --type-display: 18px;\n+ --type-title: 16px;\n+ --type-body: 14px;\n+ --type-meta: 12px;"
+      },
+      "acceptance": "390×844 首屏可见文本的 distinct computed font sizes ≤ 6。",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-006"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-01.png"
+    },
+    {
+      "id": "F-006",
+      "title": "移动端间距值超过一致性上限",
+      "pillar": 5,
+      "check": "5.1",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P2",
+      "deduction": 3,
+      "selector": "main",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "viewport": "mobile_live_dom",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "distinct_spacing_values": 9,
+        "elements_sampled": 600
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 8,
+        "source": "ui-ux-page-audit check 5.1"
+      },
+      "mechanism": "间距值分散会让相似卡片和栏目之间的节奏不稳定，增加后续维护中的视觉漂移。",
+      "fix": {
+        "summary": "将 margin/padding 映射到有限的 4px 或 8px 间距刻度。",
+        "diff": "+ --space-1: 4px;\n+ --space-2: 8px;\n+ --space-3: 12px;\n+ --space-4: 16px;\n+ --space-6: 24px;"
+      },
+      "acceptance": "同样本采集下 distinct spacing values ≤ 8，且常用值可映射到统一步长。",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-007"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-01.png"
+    },
+    {
+      "id": "F-007",
+      "title": "移动端圆角值有 6 种",
+      "pillar": 5,
+      "check": "5.3",
+      "layer": "L1",
+      "track": "experience",
+      "severity": "P2",
+      "deduction": 2,
+      "selector": "main",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "viewport": "mobile_live_dom",
+      "instances": 1,
+      "scope": "page",
+      "measured": {
+        "distinct_border_radius_values": 6,
+        "elements_sampled": 600
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 4,
+        "source": "ui-ux-page-audit check 5.3"
+      },
+      "mechanism": "圆角规则分散让按钮、标签和卡片不像同一套组件系统。",
+      "fix": {
+        "summary": "统一为 small、medium、large、pill 四档圆角。",
+        "diff": "+ --radius-sm: 4px;\n+ --radius-md: 8px;\n+ --radius-lg: 16px;\n+ --radius-pill: 9999px;"
+      },
+      "acceptance": "同样本采集下 distinct border-radius values ≤ 4。",
+      "effort": "M",
+      "observation_confidence": "high",
+      "impact_confidence": "medium",
+      "evidence": [
+        "E-008"
+      ],
+      "tradeoff": null,
+      "screenshot": "mobile-01.png"
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "G-001",
+      "title": "5 个轮播按钮没有可访问名称",
+      "severity": "G1",
+      "layer": "L1",
+      "track": "guardrail",
+      "selector": "div.home-carousel-container > div.absolute > div.flex > button.relative",
+      "box": {
+        "x": 277,
+        "y": 287,
+        "w": 9,
+        "h": 9
+      },
+      "viewport": "mobile_lab",
+      "measured": {
+        "unnamed_buttons": 5
+      },
+      "threshold": {
+        "operator": "accessible_name_present",
+        "value": true,
+        "source": "WCAG 2.1 SC 4.1.2"
+      },
+      "fix": "为每个按钮添加唯一的 aria-label，例如 Go to slide 1。",
+      "acceptance": "button-name 自动检查通过，5 个按钮均有唯一名称。",
+      "evidence": [
+        "E-011"
+      ],
+      "screenshot": "mobile-dpr3-lighthouse.png"
+    },
+    {
+      "id": "G-002",
+      "title": "全屏联盟链接在 Tab 顺序中但没有名称",
+      "severity": "G1",
+      "layer": "L1",
+      "track": "guardrail",
+      "selector": "body > a#dontfoid",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "viewport": "mobile_lab",
+      "measured": {
+        "accessible_name": "",
+        "in_tab_order": true
+      },
+      "threshold": {
+        "operator": "accessible_name_present",
+        "value": true,
+        "source": "WCAG 2.1 SC 2.4.4 and 4.1.2"
+      },
+      "fix": "首选移除透明全屏链接；如保留可见推广控件，提供明确的链接文本和推广标识。",
+      "acceptance": "link-name 自动检查通过，且不存在无名称的全屏可聚焦链接。",
+      "evidence": [
+        "E-012"
+      ],
+      "screenshot": "mobile-dpr3-lighthouse.png"
+    }
+  ],
+  "unscored_measurements": [
+    {
+      "id": "M-001",
+      "title": "单次移动端实验室 LCP 超过失败阈值",
+      "measured": {
+        "lcp_ms": 6693.55,
+        "fcp_ms": 6588.17,
+        "cls": 0.0002989343,
+        "runs": 1,
+        "basis": "lab"
+      },
+      "threshold": {
+        "lcp_fail_ms": 4000,
+        "cls_fail": 0.25
+      },
+      "why_unscored": "measurement-protocol 给出 LCP 阈值，但 check-library 没有对应 pillar/check/deduction；为避免自造计分规则，只报告不扣分。",
+      "recommendation": "先做关键请求瀑布与首屏主图分析；连续 3 次同配置实验室运行的 LCP 均应 ≤ 4s，再结合字段数据定优先级。",
+      "evidence": [
+        "E-009"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-001",
+      "question": "首页的首要成功指标是打开比赛详情、观看集锦，还是下载 App？",
+      "why_blocked": "页面同时突出 Watch Now、比赛卡片和 Download App，现有证据只能把比赛卡片判为视觉权重最高的入口。",
+      "unlocks": [
+        "主任务排序及 1.2/2.x 的产品优先级"
+      ],
+      "needed_input": "一个首要成功动作"
+    },
+    {
+      "id": "Q-002",
+      "question": "全屏联盟跳转是否是刻意且必须保留的变现机制？",
+      "why_blocked": "其阻断主任务是实测事实，但移除、缩小或改位会影响联盟导流。",
+      "unlocks": [
+        "F-001 的具体改版方式"
+      ],
+      "needed_input": "该联盟位的商业约束或收入角色摘要"
+    },
+    {
+      "id": "Q-003",
+      "question": "是否有正式的字体、间距和圆角 token？",
+      "why_blocked": "当前只能按离散度判断一致性，无法区分有意 token 与漂移。",
+      "unlocks": [
+        "5.1–5.4 从离散度检查升级为 token drift 检查"
+      ],
+      "needed_input": "设计 token 表或品牌规范"
+    },
+    {
+      "id": "Q-004",
+      "question": "主要用户的设备和网络画像是什么？",
+      "why_blocked": "只有一次模拟慢速移动网络运行，没有真实用户性能分布。",
+      "unlocks": [
+        "M-001 的业务优先级"
+      ],
+      "needed_input": "主流设备/网络类型的摘要或字段 Core Web Vitals 汇总"
+    }
+  ],
+  "unavailable": [
+    {
+      "check": "performance.field_cwv",
+      "selector": "document",
+      "reason": "PageSpeed Insights 公共接口返回 HTTP 429 配额耗尽；未获得字段 LCP/INP/CLS。"
+    },
+    {
+      "check": "performance.inp",
+      "selector": "document",
+      "reason": "单次无交互实验室导航不能产生可靠 INP，且字段数据不可用。"
+    },
+    {
+      "check": "contrast.gradient_text",
+      "selector": ".home-carousel-container, .live-matches-card",
+      "reason": "文字位于图片或渐变背景上；按 measurement-protocol 记录 unavailable，不给出单一对比度。"
+    },
+    {
+      "check": "2.3.activation_feedback",
+      "selector": "a[href=\"/live/detail?id=9087764218530746576&sportType=football\"]",
+      "reason": "全屏外部联盟链接截获指针事件；点击会触发不确定外跳，skill 禁止执行。"
+    },
+    {
+      "check": "2.8.broken_control",
+      "selector": "a[href=\"/live/detail?id=9087764218530746576&sportType=football\"]",
+      "reason": "无法在不触发透明外链的情况下安全验证点击后状态。"
+    },
+    {
+      "check": "deep.second_template_page",
+      "selector": "document",
+      "reason": "首页是独立首页模板；没有从页面证据中发现第二个同模板 URL。"
+    },
+    {
+      "check": "ads.6.1-6.4",
+      "selector": "document",
+      "reason": "参考采集器未识别到标准广告位；透明联盟链接已按主任务阻断评估，没有推断成标准广告 slot。"
+    },
+    {
+      "check": "collector.text_pass",
+      "selector": "document",
+      "reason": "skill 原脚本依赖当前只读环境未暴露的 parseFloat、NodeFilter 和 createTreeWalker；使用等价的 querySelectorAll/childNodes 只读采集补齐字号与对比度，原始脚本错误保留。"
+    },
+    {
+      "check": "scoring.rescale",
+      "selector": "report",
+      "reason": "skill 没有定义当多个 N/A 检查的 deduction 总和超过 pillar max 时如何唯一 rescale；因此 76 分仅为 observed-defects 暂定分。"
+    }
+  ],
+  "positives": [
+    {
+      "title": "主要比赛入口在移动端首屏可见且点击盒足够大",
+      "evidence": [
+        "E-010"
+      ]
+    },
+    {
+      "title": "390px 竖屏没有文档级横向滚动",
+      "evidence": [
+        "E-013"
+      ]
+    },
+    {
+      "title": "单次实验室 CLS 为 0.0003，低于 0.1 警告线",
+      "evidence": [
+        "E-009"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-001",
+      "check": "page_model.declaration",
+      "status": "observed",
+      "viewport": "mobile_live_dom",
+      "selector": "head",
+      "box": null,
+      "measured": {
+        "title": "Live Sports Streaming, Scores & Fixtures",
+        "meta_description": "Watch live sports on www.sportslive.wine: free HD streams, real-time scores, fixtures and highlights for the 2026 FIFA World Cup, football, basketball and cricket.",
+        "lang": "en",
+        "structured_data": true
+      },
+      "threshold": null,
+      "screenshot": "mobile-01.png",
+      "basis": "declared",
+      "timestamp": "2026-07-28T03:16:24Z"
+    },
+    {
+      "id": "E-002",
+      "check": "primary_task.hit_test",
+      "status": "observed",
+      "viewport": "mobile_lab",
+      "selector": "#dontfoid",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "measured": {
+        "primary_selector": "a[href=\"/live/detail?id=9087764218530746576&sportType=football\"]",
+        "primary_box": {
+          "x": 13,
+          "y": 417,
+          "w": 364,
+          "h": 132
+        },
+        "point": {
+          "x": 195,
+          "y": 483
+        },
+        "returned": "#dontfoid",
+        "overlay_coverage": 1,
+        "z_index": 2147483647,
+        "pointer_events": "auto"
+      },
+      "threshold": {
+        "operator": "hit_test_returns_primary_control_or_descendant",
+        "value": true,
+        "source": "ui-ux-page-audit check 2.1"
+      },
+      "screenshot": "mobile-dpr3-lighthouse.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:22:17.449Z"
+    },
+    {
+      "id": "E-003",
+      "check": "type.body_size",
+      "status": "observed",
+      "viewport": "mobile_live_dom",
+      "selector": "section.live-matches-list-box.w-full > section.matches-list-item.mb-3:nth-of-type(1) > section.matches-list-item.w-full > h2.match-time.text-xs:nth-of-type(2)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 13,
+        "y": 397,
+        "w": 364,
+        "h": 15
+      },
+      "measured": {
+        "dominant_body_font_px": 13,
+        "instances": 126,
+        "sample_size": 173
+      },
+      "threshold": {
+        "operator": ">=",
+        "value": 14,
+        "source": "ui-ux-page-audit type threshold"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:18:00Z"
+    },
+    {
+      "id": "E-004",
+      "check": "targets.minimum_size",
+      "status": "observed",
+      "viewport": "mobile_lab",
+      "selector": "div.home-carousel-container.relative > div.absolute.bottom-0:nth-of-type(4) > div.flex.justify-center > button.relative.rounded-full:nth-of-type(2)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 312,
+        "y": 287,
+        "w": 9,
+        "h": 9
+      },
+      "measured": {
+        "width_px": 9,
+        "height_px": 9,
+        "nearest_offset_px": 9,
+        "instances": 5
+      },
+      "threshold": {
+        "operator": "width_and_height_gte_or_spacing_exception",
+        "value": 24,
+        "source": "WCAG 2.2 SC 2.5.8"
+      },
+      "screenshot": "mobile-dpr3-lighthouse.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:22:17.449Z"
+    },
+    {
+      "id": "E-005",
+      "check": "layout.orientation",
+      "status": "observed",
+      "viewport": "mobile_landscape",
+      "selector": "main > div.layout-default.w-full > header.header.flex:nth-of-type(1) > div.relative.cursor-pointer:nth-of-type(3)",
+      "selector_stability": "stable",
+      "box": {
+        "x": 810,
+        "y": 22,
+        "w": 105,
+        "h": 20
+      },
+      "measured": {
+        "right_edge_px": 915,
+        "viewport_width_px": 844,
+        "overflow_px": 71
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 844,
+        "source": "ui-ux-page-audit check 4.8"
+      },
+      "screenshot": "mobile-landscape-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:21:00Z"
+    },
+    {
+      "id": "E-006",
+      "check": "first_screen.type_density",
+      "status": "observed",
+      "viewport": "mobile_live_dom",
+      "selector": "main",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "measured": {
+        "distinct_font_sizes_first_screen": 7
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 6,
+        "source": "ui-ux-page-audit check 1.4"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:18:00Z"
+    },
+    {
+      "id": "E-007",
+      "check": "consistency.spacing",
+      "status": "observed",
+      "viewport": "mobile_live_dom",
+      "selector": "main",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "measured": {
+        "distinct_spacing_values": 9,
+        "common_spacing_values": [
+          2.16666,
+          4.33333,
+          6.49999,
+          8.66666,
+          10.8333,
+          13,
+          17.3333,
+          26,
+          92.7188
+        ],
+        "elements_sampled": 600
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 8,
+        "source": "ui-ux-page-audit check 5.1"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:18:00Z"
+    },
+    {
+      "id": "E-008",
+      "check": "consistency.radius",
+      "status": "observed",
+      "viewport": "mobile_live_dom",
+      "selector": "main",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "measured": {
+        "distinct_radius_values": 6,
+        "values": [
+          "10832.2px",
+          "108.333px",
+          "30.3333px",
+          "8.66666px",
+          "6.49999px",
+          "4.33333px"
+        ],
+        "elements_sampled": 600
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 4,
+        "source": "ui-ux-page-audit check 5.3"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:18:00Z"
+    },
+    {
+      "id": "E-009",
+      "check": "performance.lab",
+      "status": "observed",
+      "viewport": "mobile_lab",
+      "selector": "document",
+      "box": null,
+      "measured": {
+        "lcp_ms": 6693.55496,
+        "fcp_ms": 6588.16564,
+        "cls": 0.0002989343,
+        "tbt_ms": 147,
+        "runs": 1,
+        "basis": "lab",
+        "rtt_ms": 150,
+        "throughput_kbps": 1638.4,
+        "cpu_slowdown_multiplier": 4
+      },
+      "threshold": {
+        "lcp_fail_ms": 4000,
+        "cls_fail": 0.25,
+        "source": "ui-ux-page-audit loading and stability thresholds"
+      },
+      "screenshot": "mobile-dpr3-lighthouse.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:22:17.449Z"
+    },
+    {
+      "id": "E-010",
+      "check": "primary_task.entry_geometry",
+      "status": "observed",
+      "viewport": "mobile_live_dom",
+      "selector": "a[href=\"/live/detail?id=9087764218530746576&sportType=football\"]",
+      "selector_stability": "stable",
+      "box": {
+        "x": 13,
+        "y": 417,
+        "w": 364,
+        "h": 132
+      },
+      "measured": {
+        "in_first_screen": true,
+        "width_px": 364,
+        "height_px": 132,
+        "visual_weight": 14.98
+      },
+      "threshold": {
+        "operator": "entry_top_lt_viewport_height",
+        "value": 844,
+        "source": "first screen 390x844"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:18:00Z"
+    },
+    {
+      "id": "E-011",
+      "check": "guardrail.button_name",
+      "status": "observed",
+      "viewport": "mobile_lab",
+      "selector": "div.home-carousel-container > div.absolute > div.flex > button.relative",
+      "selector_stability": "fragile",
+      "box": {
+        "x": 277,
+        "y": 287,
+        "w": 9,
+        "h": 9
+      },
+      "measured": {
+        "unnamed_buttons": 5
+      },
+      "threshold": {
+        "operator": "accessible_name_present",
+        "value": true,
+        "source": "WCAG 2.1 SC 4.1.2"
+      },
+      "screenshot": "mobile-dpr3-lighthouse.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:22:17.449Z"
+    },
+    {
+      "id": "E-012",
+      "check": "guardrail.link_name",
+      "status": "observed",
+      "viewport": "mobile_lab",
+      "selector": "body > a#dontfoid",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "measured": {
+        "accessible_name": "",
+        "external_target_host": "invol.co",
+        "target": "_blank",
+        "in_tab_order": true
+      },
+      "threshold": {
+        "operator": "accessible_name_present",
+        "value": true,
+        "source": "WCAG 2.1 SC 2.4.4 and 4.1.2"
+      },
+      "screenshot": "mobile-dpr3-lighthouse.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:22:17.449Z"
+    },
+    {
+      "id": "E-013",
+      "check": "layout.horizontal_overflow",
+      "status": "observed",
+      "viewport": "mobile_live_dom",
+      "selector": "html",
+      "selector_stability": "stable",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "measured": {
+        "scroll_width": 390,
+        "client_width": 390,
+        "overflow_px": 0
+      },
+      "threshold": {
+        "operator": "<=",
+        "value": 391,
+        "source": "ui-ux-page-audit layout threshold"
+      },
+      "screenshot": "mobile-01.png",
+      "basis": "measured",
+      "timestamp": "2026-07-28T03:18:00Z"
+    }
+  ]
+}
